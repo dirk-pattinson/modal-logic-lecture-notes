@@ -3,10 +3,10 @@
 \usepackage{amsmath}
 \usepackage{stmaryrd}
 \usepackage{enumitem}
+\usepackage{prooftree}
 \setlist{itemsep=3pt, topsep=3pt}%\setlist{nosep}
 \usepackage[left=1.25in, right=1.25in, top=1in, bottom=1in]{geometry}
 
-%%% Theorem-styles thm, lemma, propn, cor, defn, example, remark, notn
 \usepackage{amsthm}
 \theoremstyle{plain}
 \newtheorem{thm}{Theorem}[section]
@@ -29,6 +29,10 @@
 \newtheorem{term}[thm]{Terminology}
 \newcounter{assumption}
 \newtheorem{assn}[assumption]{Assumption}
+
+\newcommand{\Land}{\bigwedge}
+\newcommand{\Lor}{\bigvee}
+\newcommand{\Nat}{\mathbb{N}}
 \newcommand{\seq}{\Longrightarrow}
 \newcommand{\lsem}{\llbracket}
 \newcommand{\rsem}{\rrbracket}
@@ -49,6 +53,7 @@
 \newcommand{\Pow}{\mathsf{Pow}}
 \newcommand{\MP}{\mathsf{MP}}
 \newcommand{\Cong}{\mathsf{Cong}}
+\newcommand{\MLE}{E}
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{\medskipamount}
@@ -62,9 +67,10 @@
   \section{Preliminaries and Admin}
   \begin{description}
     \item[Lecturer] Dirk Pattinson, \verb!dirk.pattinson@anu.edu.au!
-    \item[Date and Time] Mondays, Nov 2 until Dec 14, with exception of Dec 7
+    \item[Date and Time] Mondays, Nov 2 until Dec 14, with the exception of
+      Dec 7
     \item[Location] Auletta Atrio CV1
-    \item[Credit] 3 ETCS
+    \item[Credit] 3 ECTS
     \item[Assessment] Short essay and presentation on Dec 14 -- contact
       lecturer
     \item[Prerequisites] Working knowledge in propositional logic,
@@ -76,6 +82,7 @@
 
   \section{Modal Logic by Example}
   \begin{example}[Modally Qualified Statements]
+    \leavevmode
     \begin{enumerate}
       \item Sam is \emph{normally} a good player.
       \item James is \emph{possibly} a spy.
@@ -109,6 +116,7 @@
   \end{itemize}
 
   \begin{remark}[Material Implication and Conditionals]
+    \leavevmode
     \begin{itemize}
       \item Think $\to$ in propositional logic
       \item If $P$ then $Q \equiv P$ is false or $Q$ is true
@@ -171,6 +179,7 @@
   \end{defn}
 
   \begin{example}
+    \leavevmode
     \begin{enumerate}
       \item $\Box$ and $\Diamond$, deontic, epistemic, etc.
       \item $\Rightarrow$, conditional, counterfactual
@@ -180,8 +189,8 @@
 
   \begin{defn}[Modal Logics]
     The rules of \emph{modus ponens} and \emph{congruence} are
-    \[ (\MP) \frac{A \to B \qquad A}{B} \qquad\qquad
-       (\Cong) \frac{A_1 \biimpl B_1 \quad \dots \quad A_n \biimpl B_n}
+    \[ (\MP) \frac{A \to B \qquad A}{B} \qquad\qquad (\Cong)
+       \frac{A_1 \biimpl B_1 \quad \dots \quad A_n \biimpl B_n}
        {\hearts(A_1, \dots, A_n) \to \hearts(B_1, \dots, B_n)} \]
     Given a similarity type $\Lambda$, a $\Lambda$-logic is a set
     $\Log \subseteq \Lang(\Lambda)$ of formulae that:
@@ -199,6 +208,7 @@
   Note that in our case, $\Log$ is inconsistent iff $\bot \in \Log$.
 
   \begin{example}
+    \leavevmode
     \begin{enumerate}
       \item The set of all formulae (the inconsistent logic), and the set of
         all propositional tautologies.
@@ -209,6 +219,7 @@
   \end{example}
 
   \begin{exercise}
+    \leavevmode
     \begin{enumerate}
       \item Show that for $\Lambda = \lbrace \Box \rbrace$ with $\Box$ unary,
         $\Box(A \land B) \to \Box (B \land A)$ is an element of every modal
@@ -226,13 +237,15 @@
     The rule of \emph{necessitation} is
     \[ (\Nec) \frac{A}{\Box A}. \]
     If $A_1, \dots, A_n$ is a finite set of formulae (that we think of as
-    axioms), we write $A_1 \dots A_n$ for the least set of formulae that
-    contains
+    axioms), we write $\Log(A_1 \dots A_n)$ for the least set of formulae
+    that contains
     \begin{itemize}
       \item $A_1, \dots, A_n$ and all propositional tautologies
       \item is closed under necessitation, modus ponens and uniform
         substitution.
     \end{itemize}
+    We follow the tradition and often write $A_1 \dots A_n$ for
+    $\Log(A_1 \dots A)$. 
     In particular, we will consider the axioms
     \begin{itemize}
       \item $(K) \quad \Box(p \to q) \to \Box p \to \Box q$
@@ -242,7 +255,7 @@
       \item $(B) \quad p \to \Box \Diamond p$
       \item $(D) \quad \Box p \to \Diamond p$
     \end{itemize}
-    and the combinations $KT5$ and $KT4B$ (and $(D)$ in the next section).
+    and the logics $KT5$ and $KT4B$ (and $(D)$ in the next section).
   \end{defn}
 
   \begin{lemma}
@@ -289,7 +302,7 @@
         \to \Box \Diamond A)$ (propositional tautology)
       \item $(\Diamond A \to \Box \Diamond A) \to (A \to \Box \Diamond A)$
         (modus ponens on 6, 4)
-      \item $(A \to \Box \Diamond A)$ (modus ponens on 7, 5)
+      \item $A \to \Box \Diamond A$ (modus ponens on 7, 5)
     \end{enumerate}
     The other items are proved in a similar way.
   \end{proof}
@@ -314,7 +327,7 @@
     \[ \frac{A_1 \land \dots \land A_n \to A_0}
        {\Box A_1 \land \dots \land \Box A_n \to \Box A_0} \]
     is admissible in $\SFive$ for $n \geq 0$, that is, the conclusion of the
-    rule is an element of $\SFive$ whenever this holds for the premise. More
+    rule is an element of $\SFive$ whenever this holds for the premiss. More
     specifically, it is admissible in any logic that contains $(K)$ and is
     closed under the above rule.
   \end{lemma}
@@ -333,8 +346,8 @@
     is a valuation. A model $M = (W, \theta)$ is \emph{finite} if $W$ is
     finite. We write $\Simp$ for the class of simple models, and $\Fin\Simp$
     for the class of finite simple models. Inductively:
-    \[ M, w \models p \iff p \in \theta(w) \qquad
-       M, w \models \Box A \iff M, w' \models A \text{ for all } w' \in W \]
+    \[ M, w \models p \iff p \in \theta(w) \qquad M, w \models \Box A \iff
+       M, w' \models A \text{ for all } w' \in W \]
     Notation: $M \models A$ (``$A$ is valid on $M$'') if $M, w \models A$ for
     all $w \in W$, and $\Cl \models A$ (``$A$ is valid in $\Cl$'') if
     $M \models A$ for all $M \in \Cl$, with $\Cl$ a class of models. A formula
@@ -525,7 +538,7 @@
   \end{lemma}
   \begin{proof}
     The first item is by Zorn's lemma (easy) or by enumerating all formulae.
-    The latter argument lets $\Gamma_0 = \Gamma$ and
+    The latter argument sets $\Gamma_0 = \Gamma$ and
     $\Gamma_{n+1} = \Gamma \cup \lbrace A_n \rbrace$ if this is consistent,
     and $\Gamma_{n+1} = \Gamma_n$ otherwise.
 
@@ -581,7 +594,7 @@
     $A \in \Psi \iff M, \Psi \models A$, for all $\Psi \in M$.
   \end{lemma}
   \begin{proof}
-    By induction on formulae. For $p \in \Var$ and $p = \top$ this is evident.
+    By induction on formulae. For $p \in \Var$ and $A = \top$ this is evident.
     Let $A = A_1 \land A_2$. Then
     $\Psi \models A_1 \land A_2 \iff \Psi \models A_1$ and
     $\Psi \models A_2 \iff A_1 \in \Psi$ and
@@ -649,8 +662,8 @@
   \begin{defn}[Filtrations for $\SFive$] \label{defn:filt}
     Let $\Omega \subseteq \Lang(\lbrace \Box \rbrace)$ be closed under
     subformulae, and let $M = (W, \theta)$ be a simple model. Define
-    \[ w \sim_\Omega w' \iff (\forall A \in \Omega. M, w \models A \iff
-       M, w' \models A) \]
+    \[ w \sim_\Omega w' \iff (\forall A \in \Omega. M, w \models A \iff M,
+       w' \models A) \]
     and write $[w]_\Omega$ for the equivalence class of $w$ under
     $\sim_\Omega$. The \emph{filtration} of $M$ through $\Omega$ is the model
     $M_\Omega = (W_\Omega, \theta_\Omega)$ where
@@ -744,8 +757,8 @@
     is \emph{based} on the frame $(W, R)$.
 
     Given a formula $A \in \Lang(\Lambda)$, we put
-    \[ M, w \models \Box A \iff \forall w'. (w R w' \Rightarrow
-       M, w' \models A) \]
+    \[ M, w \models \Box A \iff \forall w'. (w R w' \Rightarrow M, w'
+       \models A) \]
     and leave the clauses for the propositional connectives unchanged, and
     adopt the same terminology as in Definition \ref{defn:simple-models}. In
     addition: $F \models A$ (``$A$ is valid on $F$'') if $M \models A$ for all
@@ -773,8 +786,8 @@
   \end{lemma}
 
   \begin{lemma}
-    Neither of the axioms $(T)$, $(4)$, $(5)$, $(B)$ is valid on all
-    relational models.
+    None of the axioms $(T)$, $(4)$, $(5)$, $(B)$ is valid on all relational
+    models.
   \end{lemma}
 
   \begin{proof}
@@ -843,7 +856,7 @@
   \end{lemma}
   \begin{proof}
     Because $\Log(\Fr)$ is a logic (Lemma \ref{lemma:frames-logics}) and the
-    respective axioms are valid on $\Fr$ (\ref{lemma:frame-conditions}).
+    respective axioms are valid on $\Fr$ (Lemma \ref{lemma:frame-conditions}).
   \end{proof}
 
   \subsection{Canonical Models}
@@ -863,7 +876,7 @@
   \end{defn}
 
   \begin{lemma}[Truth Lemma]
-    Let $M = (W, R, V)$ be the canonical model of a logic $\Log$. Then
+    Let $M = (W, R, \theta)$ be the canonical model of a logic $\Log$. Then
     $M, \Phi \models A \iff A \in \Phi$.
   \end{lemma}
 
@@ -952,7 +965,7 @@
     We show that a frame $(W, R)$ that satisfies $(K, T, 5)$ is such that $R$
     is an equivalence relation. Clearly $R$ is reflexive and euclidean. This
     follows, as $K, T, 5$ are equivalent to $K, T, 4, B$ and the validity of
-    the latter imply that $R$ is an equivalence relation.
+    the latter implies that $R$ is an equivalence relation.
   \end{proof}
 
   \begin{lemma} \label{lemma:sfive-e-t}
@@ -978,7 +991,7 @@
   \end{remark}
 
   \begin{defn}
-    Let $M = (W, R, V)$ be a relational model and $w \in W$. We let
+    Let $M = (W, R, \theta)$ be a relational model and $w \in W$. We let
     $W^w = \lbrace w' \mid w R^* w' \rbrace$, $R^w = R \cap W^w \times W^w$
     and $\theta^w = \theta$. Then $M^w = (W^w, R^w, \theta^w)$ is called the
     \emph{submodel generated by $w$ from $M$}.
@@ -986,7 +999,7 @@
 
   \begin{lemma}
     Let $M^w = (W^w, R^w, \theta^w)$ be the model generated from $w$ in
-    $M = (W, R, V)$. Then $M, u \models A \iff M^w, u \models A$ for all
+    $M = (W, R, \theta)$. Then $M, u \models A \iff M^w, u \models A$ for all
     formulae $A \in \Lang(\Lambda)$ and $u \in W^w$.
   \end{lemma}
 
@@ -1019,8 +1032,8 @@
   \begin{defn}
     Let $M = (W, R, \theta)$ be a relational model, and $\Omega$ be closed
     under subformulae. Define
-    \[ w \sim_\Omega w' \iff (\forall A \in \Omega. M, w \models A \iff
-       M, w' \models A) \]
+    \[ w \sim_\Omega w' \iff (\forall A \in \Omega. M, w \models A \iff M,
+       w' \models A) \]
     and write $[w]_\Omega$ for the equivalence class of $w$ under
     $\sim_\Omega$. A model $M_\Omega = (W_\Omega, \theta_\Omega)$ is a
     \emph{filtration} of $M$ through $\Omega$
@@ -1105,7 +1118,7 @@
 
   \begin{proof}
     Let $\Omega$ be a subformula-closed set. First, assume that
-    $M = (W, R, V)$ is a model and $R$ is serial, and let
+    $M = (W, R, \theta)$ is a model and $R$ is serial, and let
     $[w]_\Omega \in W_\Omega$. Because $R$ is serial, there is $v$ such that
     $w R v$, hence by the first filtration condition,
     $[w]_\Omega R^\Omega [v]_\Omega$.
@@ -1165,8 +1178,8 @@
     $(W, R)$ and let $\Omega$ be closed under subformulae. Then
     $M^\Omega = (W^\Omega, R^\Omega, \theta^\Omega)$ is a filtration of $M$
     through $\Omega$ where $W^\Omega$ and $\theta^\Omega$ are as before, and
-    \[ [w] R^\Omega [v] \iff \forall \Box A \in \Omega (w \models \Box A \to
-       M, v \models A \land \Box A). \]
+    \[ [w] R^\Omega [v] \iff \forall \Box A \in \Omega (w \models \Box A
+       \to M, v \models A \land \Box A). \]
     Moreover, $R^\Omega$ is transitive.
   \end{lemma}
 
@@ -1199,27 +1212,27 @@
     where $B \in \Lang(\Lambda)$ and $\mathbf{A} \in \Lang(\Lambda)^i$,
     $\mathbf{D} \in \Lang(\Lambda)^j$ and $i + j = n - 1$, and contains the
     axiom
-    \[ \hearts(\mathbf{A}, B \to C, \mathbf{D}) \to
-       \hearts(\mathbf{A}, B, \mathbf{D}) \to
-       \hearts(\mathbf{A}, C, \mathbf{D}) \]
+    \[ \hearts(\mathbf{A}, B \to C, \mathbf{D}) \to \hearts(\mathbf{A}, B,
+       \mathbf{D}) \to \hearts(\mathbf{A}, C, \mathbf{D}) \]
     where $B, C \in \Lang(\Lambda)$ and $\mathbf{A} \in \Lang(\Lambda)^i$,
     $\mathbf{D} \in \Lang(\Lambda)^j$ and $i + j = n - 1$. The operator
     $\hearts$ is \emph{monotonic} if $\Log$ is closed under
-    \[ \frac{B \to C}{\hearts(\mathbf{A}, B, \mathbf{D}) \to
-       \hearts(\mathbf{A}, C, \mathbf{D})} \]
+    \[ \frac{B \to C}
+       {\hearts(\mathbf{A}, B, \mathbf{D}) \to \hearts(\mathbf{A}, C,
+       \mathbf{D})} \]
     where, as above, $B, C \in \Lang(\Lambda)$ and
     $\mathbf{A} \in \Lang(\Lambda)^i$, $\mathbf{D} \in \Lang(\Lambda)^j$ and
     $i + j = n - 1$.
   \end{defn}
 
   \begin{example}
+    \leavevmode
     \begin{enumerate}
       \item If $\Box A$ means that $A$ is highly probable (say with a
         probability $\geq 0.5$), then ``rolling an even number'' and ``rolling
-        an odd number'' clearly implies falsum. If the logic of high
-        probability were normal, then, as it is highly likely to roll either
-        an odd or an even number, we'd have that impossibility is highly
-        likely, as well.
+        an odd number'' clearly imply falsum. If the logic of high probability
+        were normal, then, as it is highly likely to roll either an odd or an
+        even number, we'd have that impossibility is highly likely, as well.
       \item (Ross's paradox) If $\Box A$ means that $A$ ought to be the case,
         then monotonicity would imply that if I ought to burn a letter, then I
         ought to burn it or mail it.
@@ -1241,8 +1254,8 @@
 
     \emph{Truth} at a world $w \in W$ is defined as for simple and relational
     models for the propositional connectives, and
-    \[ M, w \models \hearts(A_1, \dots, A_n) \iff
-       (\lsem A_1 \rsem, \dots, \lsem A_n \rsem) \in N_\hearts(w) \]
+    \[ M, w \models \hearts(A_1, \dots, A_n) \iff (\lsem A_1 \rsem, \dots,
+       \lsem A_n \rsem) \in N_\hearts(w) \]
     where $\lsem A \rsem = \lbrace w \in W \mid M, w \models A \rbrace$ is the
     truth set of $A$ in $M$. If $\Lambda = \lbrace \Box \rbrace$ with $\Box$
     unary, we simply speak of a \emph{neighbourhood model}. We define validity
@@ -1252,8 +1265,8 @@
 
   \begin{lemma}
     None of the formulae
-    \[ \Box(A \land B) \to \Box A \land \Box B \qquad
-       \Box A \land \Box B \to \Box(A \land B) \qquad \Box \top \]
+    \[ \Box(A \land B) \to \Box A \land \Box B \qquad \Box A \land \Box B
+       \to \Box(A \land B) \qquad \Box \top \]
     is valid in the class of all neighbourhood models.
   \end{lemma}
 
@@ -1293,12 +1306,12 @@
   \end{proof}
 
   \begin{lemma}
-    The modal logic $(K)$ is sound with respect to the class of all
+    The modal logic $K$ is sound with respect to the class of all
     neighbourhood frames $(W, N)$ where $N(w)$ is a filter (upwards closed,
     nonempty, and closed under binary intersections).
   \end{lemma}
   \begin{proof}
-    One can show that $(K)$ is the least modal logic that contains $(N), (C)$
+    One can show that $K$ is the least modal logic that contains $(N), (C)$
     and $(M)$ and hence is sound with respect to all neighbourhood models
     where each $N(w)$ contains the unit, is upwards closed and closed under
     intersections. That is equivalent to saying that $N(w)$ is a filter.
@@ -1306,7 +1319,7 @@
 
   \begin{remark}
     Together with relational models, we have two different semantics for the
-    modal logic $(K)$. The difference is that for relational models, $\Box$
+    modal logic $K$. The difference is that for relational models, $\Box$
     distributes over arbitrary meets, versus just finite meets when
     considering filters. This is not visible syntactically, as $(K)$ can only
     express finite meets.
@@ -1318,6 +1331,7 @@
   \end{defn}
 
   \begin{lemma}
+    \leavevmode
     \begin{enumerate}
       \item Let $M = (W, R, \theta)$ be a relational model. Then
         $(W, N, \theta)$ is a pointwise equivalent augmented model where
@@ -1393,6 +1407,7 @@
   \end{proof}
 
   \begin{lemma}
+    \leavevmode
     \begin{enumerate}
       \item Let $M = (W, N, \theta)$ be the smallest canonical neighbourhood
         model of a logic $\Log$. Then $M^+ = (W, N^+, \theta)$ is a canonical
@@ -1401,7 +1416,7 @@
         \text{ for some } Y \in N(\Phi) \rbrace$.
       \item If $\Log$ contains $(C)$, and $M = (W, N, \theta)$ is the smallest
         canonical model for $\Log$, then $N(\Phi)$ is closed under
-        intersection for all $\Phi \in M$.
+        intersection for all $\Phi \in W$.
       \item If $\Log$ contains $(N)$ and $M = (W, N, \theta)$ is any canonical
         neighbourhood model for $\Log$, then $W \in N(\Phi)$ for all
         $\Phi \in W$.
@@ -1528,21 +1543,21 @@
     We just show intersection closure, and we need to show that the
     intersection closure of the smallest filtration is a filtration, still. So
     let $\Box A \in \Omega$ and let $\lsem A \rsem_M \in N(w)$. Then clearly
-    $[ \lsem A \rsem_M ] \in N^{\Omega +} ([w]_\Omega$ as
+    $[ \lsem A \rsem_M ] \in N^{\Omega +} ([w]_\Omega)$ as
     $N^{\Omega +}([w]_\Omega) \subseteq N^\Omega([w]_\Omega)$ and
     $[ \lsem A \rsem ]_\Omega \in N^\Omega([w]_\Omega)$ as the latter is (part
     of an) filtration. For the other direction, assume that
     $[ \lsem A \rsem ]_M \in N^{\Omega +}([w])$. As $N^{\Omega +}$ is the
     intersection closure of the smallest filtration, there are
     $\Box A_1, \dots, \Box A_n \in \Omega$ such that
-    $[ \lsem A_1 \rsem_M ]_\Omega \cap [ \lsem A_n \rsem ]_\Omega = [ \lsem A
-    \rsem ]_\Omega$ and
-    $\lsem A_1 \rsem_M, \dots, \lsem A_n \rsem_M \in N(w)$. As all
-    $A_i \in \Omega$ this implies (why??) that
-    $\lsem A_1 \rsem_M \cap \lsem A_n \rsem_M = \lsem A \rsem_M$. As
-    $A_1, \dots A_n \in \Omega$ we have that
-    $\lsem A_i \rsem_M, \dots, \lsem A_n \rsem_M \in N(w)$. As $N(w)$ is
-    intersection closed, we have
+    $[ \lsem A_1 \rsem_M ]_\Omega \cap \dots \cap [ \lsem A_n \rsem_M ]_\Omega
+    = [ \lsem A \rsem ]_\Omega$ and
+    $\lsem A_1 \rsem_M, \dots, \lsem A_n \rsem_M \in N(w)$. As
+    $A_1, \dots, A_n, A \in \Omega$, a class $[w]_\Omega$ meets
+    $\lsem A_i \rsem_M$ iff $M, w \models A_i$, and likewise for $A$, so this
+    gives
+    $\lsem A_1 \rsem_M \cap \dots \cap \lsem A_n \rsem_M = \lsem A \rsem_M$.
+    As $N(w)$ is intersection closed, we have
     $\lsem A \rsem_M = \lsem A_1 \rsem_M \cap \dots \cap \lsem A_n \rsem_M \in
     N(w)$ as required.
   \end{proof}
@@ -1565,9 +1580,9 @@
 
   \section{Sequent Calculi}
   \begin{remark}
-    Hilbert calculi as those introduced in the past sections are tedious to
-    reason with. Moreover, the complexity of decision procedures is horrendous
-    (how bad is it?)
+    Hilbert calculi such as those introduced in the past sections are tedious
+    to reason with. Moreover, the complexity of decision procedures is
+    horrendous when based on the finite model construction. 
   \end{remark}
 
   \begin{defn}[Propositional Sequent Calculus]
@@ -1575,13 +1590,320 @@
     written $\Gamma \seq \Delta$. The \emph{propositional sequent rules} are
     \[ \frac{}{\Gamma, p \seq p, \Delta} (p \in \Var) \qquad
        \frac{}{\Gamma \seq \top, \Delta} \]
-    \[ \frac{\Gamma, A, B \seq \Delta}{\Gamma, A \land B \seq \Delta} \qquad
-       \frac{\Gamma \seq \Delta, A \quad \Gamma \seq \Delta, B}
+    \[ \frac{\Gamma, A, B \seq \Delta}{\Gamma, A \land B \seq \Delta}
+       \qquad \frac{\Gamma \seq \Delta, A \quad \Gamma \seq \Delta, B}
        {\Gamma \seq A \land B, \Delta} \]
     \[ \frac{\Gamma \seq A, \Delta}{\Gamma, \neg A \seq \Delta} \qquad
        \frac{\Gamma, A \seq \Delta}{\Gamma \seq \neg A, \Delta} \]
     and we write $\entails \Gamma \seq \Delta$ if the sequent
     $\Gamma \seq \Delta$ is derivable using the rules above.
+
+    We say that $\Gamma \seq \Delta$ is height $n$-derivable, written
+    $\entails^n \Gamma \seq \Delta$ if there is a rule
+    $P_1, \dots, P_k / \Gamma \seq \Delta$ such that each premiss
+    $P_i = \Gamma_i \seq \Delta_i$ is height $n_i$-derivable and
+    $n = \max \lbrace n_1, \dots, n_k \rbrace + 1$.
   \end{defn}
+
+  \begin{remark}
+    \leavevmode
+    \begin{itemize}
+      \item As $n \geq 0$ in the definition of height $n$-derivability, we
+        have that axioms are height-1 derivable.
+      \item Clearly $\entails \Gamma \seq \Delta$ iff
+        $\entails^n \Gamma \seq \Delta$ for some $n \in \Nat$.
+    \end{itemize}
+  \end{remark}
+
+  \begin{lemma}
+    The propositional rules are height-preserving invertible, that is:
+    \begin{itemize}
+      \item If $\entails^n \Gamma, A \land B \seq \Delta$, then
+        $\entails^n \Gamma, A, B \seq \Delta$
+      \item If $\entails^n \Gamma \seq A \land B, \Delta$, then
+        $\entails^n \Gamma \seq A, \Delta$ and
+        $\entails^n \Gamma \seq B, \Delta$
+      \item If $\entails^n \Gamma, A \lor B \seq \Delta$, then
+        $\entails^n \Gamma, A \seq \Delta$ and
+        $\entails^n \Gamma, B \seq \Delta$
+      \item If $\entails^n \Gamma \seq A \lor B, \Delta$, then
+        $\entails^n \Gamma \seq A, B, \Delta$
+      \item If $\entails^n \Gamma, \neg A \seq \Delta$, then
+        $\entails^n \Gamma \seq A, \Delta$, and finally
+      \item If $\entails^n \Gamma \seq \neg A, \Delta$, then
+        $\entails^n \Gamma, A \seq \Delta$.
+    \end{itemize}
+  \end{lemma}
+
+  \begin{proof}
+    By induction on the structure of proofs. Consider for example
+    $\entails^n \Gamma \seq A \lor B, \Delta$. This has been established
+    because either
+    \begin{itemize}
+      \item $\entails^{n-1} \Gamma \seq A, B, \Delta$, i.e. the last rule
+        applied was $\lor$ on the right, and there's nothing to show.
+      \item $\entails^n \Gamma \seq A \lor B, \Delta$ is an axiom. Then the
+        same applies to $\Gamma \seq A, B, \Delta$.
+      \item if a different rule has been applied, we see $A \lor B$ in all of
+        the premisses of the rule, and the claim follows from the inductive
+        hypothesis.
+    \end{itemize}
+  \end{proof}
+
+  \begin{lemma}[Soundness and Completeness]
+    $\Land \Gamma \to \Lor \Delta$ is a propositional tautology if and only if
+    $\entails \seq \Land \Gamma \to \Lor \Delta$.
+  \end{lemma}
+  \begin{proof}
+    Soundness follows by induction on the derivation. Completeness follows by
+    well-founded induction using the Dershowitz-Manna ordering on sequents
+    induced by the well-founded subformula ordering. In more detail, let
+    $A < B$ if $A$ is an immediate subformula of $B$, that is
+    e.g.~$A < A \land B$ and $A < \neg A$. For multisets of formulae $M, N$
+    let $M < N$ if there are multisets $X$ and $Y$ such that
+    \begin{itemize}
+      \item $N = (M \setminus X) \cup Y$
+      \item every $A \in Y$ is $<$ some $B \in X$.
+    \end{itemize}
+    We let $\Gamma \seq \Delta < \Sigma \seq \Pi$ if
+    $\Gamma, \Delta < \Sigma, \Pi$. Now assume that
+    $\Land \Gamma \to \Lor \Delta$ is a propositional tautology. If neither
+    $\Gamma$ nor $\Delta$ contains an operator, then $\Gamma \seq \Delta$ must
+    be an axiom, hence provable.
+
+    If for example $\Gamma = A \lor B \Gamma_0$ and
+    $\Land \Gamma \to \Lor \Delta$ is a tautology, then so are both
+    $A \land \Land \Gamma \to \Lor \Delta$ and
+    $B \land \Land \Gamma_0 \to \Lor \Delta$, hence both are provable by
+    induction hypothesis, and the $\lor$-left rule proves
+    $\Gamma \seq \Delta$.
+  \end{proof}
+
+  \begin{lemma}
+    In the propositional sequent calculus, the rules of contraction and
+    weakening
+    \[ (\mathsf{CL}) \frac{\Gamma, A, A \seq \Delta}{\Gamma, A \seq \Delta}
+       (\mathsf{CR}) \frac{\Gamma\seq B, B, \Delta}{\Gamma\seq B, \Delta}
+       (\mathsf{W})
+       \frac{\Gamma \seq \Delta}{\Gamma, \Gamma' \seq \Delta, \Delta'} \]
+    are height-preserving admissible.
+  \end{lemma}
+
+  \begin{proof}
+    By induction on the derivations.
+  \end{proof}
+
+  \begin{lemma} \label{lemma:cut}
+    If $\entails^n \Gamma \seq \Delta, A$ and $\entails^m \Sigma, A \seq \Pi$,
+    then $\entails^k \Gamma, \Sigma \seq \Delta, \Pi$ for some $k \in \Nat$.
+    In particular, the cut rule
+    \[ (\mathsf{Cut}) \frac{\Gamma \seq \Delta, A \qquad \Sigma, A \seq
+       \Pi}{\Gamma, \Sigma \seq \Delta, \Pi} \]
+    is admissible.
+  \end{lemma}
+  \begin{proof}
+    We only sketch the proof as we will be doing similar proofs again later.
+    We proceed by a double induction, where the first induction is on the cut
+    formula, and the inner induction is on the sum of the heights of the two
+    proof trees. More specifically, we show that
+    \[ \entails^n \Gamma \seq \Delta, A \qquad \entails^m \Sigma, A \seq
+       \Pi \Rightarrow \entails^k \Gamma, \Sigma \seq \Delta, \Pi \]
+    for some $k$, by induction on the size of the cut formula $A$ and an inner
+    induction on $n+m$. This implies the claim, as it allows us to remove
+    instances of cuts successively.
+    \begin{itemize}
+      \item $\entails^1 \Gamma \seq \Delta, A$ is an axiom with
+        $p \in \Gamma \cap \Delta$. Then the conclusion of cut with
+        $\entails^m \Sigma, A \seq \Pi$ is
+        $\entails^1 \Gamma, \Sigma \seq \Delta, \Pi$, which is an axiom as
+        well.
+      \item $\entails^1 \Gamma \seq \Delta, A$ is an axiom with
+        $A = p \in \Gamma$. We need case splits:
+        \begin{itemize}
+          \item $\entails^1 \Sigma, A \seq \Pi$ is an axiom with
+            $q \in \Sigma \cap \Pi$. Then the same holds for
+            $\entails^1 \Gamma, \Sigma \seq \Delta, \Pi$.
+          \item $\entails^1 \Sigma, A \seq \Pi$ is an axiom and
+            $A = p \in \Pi$. Also in this case
+            $\entails^1 \Gamma, \Sigma \seq \Delta, \Pi$ is an axiom, as
+            $p \in \Gamma \cap \Pi$.
+          \item $\entails^m \Sigma, A \seq \Pi$ is a conclusion of
+            $(\land-R)$. Then $\Pi = C \land D, \Pi_0$, $m \geq 1$ and
+            $\entails^{m-1} \Sigma, A \seq C, \Pi_0$ and
+            $\entails^{m-1} \Sigma, A \seq D, \Pi_0$. By inner induction
+            hypothesis, we may apply cut to proofs of combined height $n+m-1$
+            so that $\entails^{k_1} \Gamma, \Sigma \seq \Delta, C, \Pi_0$ and
+            $\entails^{k_2} \Gamma, \Sigma \seq \Delta, D, \Pi_0$, and
+            applying $(\land-R)$ gives
+            $\entails^{\max(k_1,k_2)+1} \Gamma, \Sigma \seq \Delta, \Pi$.
+          \item (the other cases follow a similar pattern)
+        \end{itemize}
+      \item $\entails^n \Gamma \seq \Delta, A$ was concluded using $(\lor-R)$
+        from $\entails^{n-1} \Gamma \seq \Delta, C, D$ and $A = C \lor D$.
+        Again we split cases:
+        \begin{itemize}
+          \item $\entails^m \Sigma, A \seq \Pi$ was concluded using $(\lor-L)$
+            from $\entails^{m-1} \Sigma, C \seq \Pi$ and
+            $\entails^{m-1} \Sigma, D \seq \Pi$. Here we transform the proof
+
+            \begin{prooftree}
+              \[
+                \Gamma \Rightarrow \Delta, C
+                \quad
+                \Gamma \Rightarrow \Delta, D
+                \justifies
+                \Gamma \Rightarrow \Delta, C \land D
+                \using (\text{R}\land)
+              \]
+              \quad
+              \[
+                C, D, \Sigma \Rightarrow \Pi
+                \justifies
+                C \land D, \Sigma \Rightarrow \Pi
+                \using (\text{L}\land)
+              \]
+              \justifies
+              \Gamma, \Sigma \Rightarrow \Delta, \Pi
+              \using (\text{Cut on } C \land D)
+            \end{prooftree}
+
+            to the proof tree below
+
+            \begin{prooftree}
+              \Gamma \Rightarrow \Delta, C
+              \quad
+              \[
+                \Gamma \Rightarrow \Delta, D
+                \quad
+                C, D, \Sigma \Rightarrow \Pi
+                \justifies
+                C, \Gamma, \Sigma \Rightarrow \Delta, \Pi
+                \using (\text{Cut on } D)
+              \]
+              \justifies
+              \Gamma, \Gamma, \Sigma \Rightarrow \Delta, \Delta, \Pi
+              \using (\text{Cut on } C)
+            \end{prooftree}
+
+            and we use admissibility of contraction to get
+            $\entails^k \Gamma, \Sigma \seq \Delta, \Pi$. Here, the
+            elimination of the upper cut (on $D$) can be justified with the
+            induction hypothesis on smaller proof trees, but the elimination
+            of the lower cut (on $C$) \emph{needs} to be justified using a
+            smaller cut formula, as the \emph{result} of eliminating the cut
+            on $D$ using the inductive hypothesis is not guaranteed to be
+            bounded in height by the constituent proofs.
+        \end{itemize}
+    \end{itemize}
+    Filling in the missing cases completes the proof.
+  \end{proof}
+
+  \begin{defn}
+    The sequent calculus for $\MLE$ consists of the propositional sequent
+    rules plus the modal rules
+    \[ \frac{A \seq B \qquad B \seq A}{\Gamma, \Box A \seq \Box B, \Delta} \]
+  \end{defn}
+
+  \begin{lemma}
+    Contraction, cut and weakening are admissible in the sequent calculus for
+    $\MLE$.
+  \end{lemma}
+  \begin{proof}
+    For weakening, note that weakening is built into the new modal rule. For
+    contraction, note that the modal rule only introduces one new formula on
+    the left and right. For cut we do the double induction proof as for
+    propositional logic. Here we note:
+    \begin{itemize}
+      \item cuts between conclusions of modal / propositional rules
+        necessarily involve context formulae in the modal rule, and are hence
+        trivial.
+      \item cuts between conclusions of modal / modal rules can be simulated
+        by a different instance of the same modal rule.
+    \end{itemize}
+  \end{proof}
+
+  \begin{thm}
+    The modal sequent calculus for $\MLE$ is sound for $\MLE$, that is,
+    $\entails \Gamma \seq \Delta \Rightarrow \entails \seq \Land \Gamma \to
+    \Lor \Delta$.
+  \end{thm}
+  \begin{proof}
+    By induction on the derivation. The sequent rule for $\MLE$ is simply
+    congruence followed by propositional reasoning to accommodate weakening.
+  \end{proof}
+
+  \begin{thm}
+    The sequent calculus for $\MLE$ is complete for $\MLE$, that is,
+    $\entails \seq A$ whenever $\entails A$.
+  \end{thm}
+  \begin{proof}
+    Here we use cut elimination. We show that the set
+    \[ \lbrace A \in \Lang(\Box) \mid \entails \seq A \rbrace \]
+    contains all propositional tautologies, is closed under modus ponens,
+    substitution and congruence. By induction, this implies the claim. The
+    sticky point here is modus ponens -- but this is covered by the
+    admissibility of cut.
+  \end{proof}
+
+  \begin{thm}
+    The modal logic $K$ is sound and complete for the sequent calculus given
+    by the propositional rules and
+    \[ \frac{A_1, \dots, A_n \seq A_0}
+       {\Gamma, \Box A_1, \dots, \Box A_n \seq \Box A_0, \Delta} \]
+    For the modal logic $KT$ we add the sequent rule.
+    \[ \frac{\Gamma, A, \Box A \seq \Delta}{\Gamma, \Box A \seq \Delta} \]
+    and also obtain soundness and completeness.
+  \end{thm}
+
+  \begin{remark} \label{rem:other-sequent-calculi}
+    The method carries over to the other logics of these notes. The axioms
+    $(4)$ and $(D)$ are conditions on a world and its successors,
+    and become
+
+    \[ (4) \quad \frac{A_1, \dots, A_n, \Box A_1, \dots, \Box A_n \seq A_0}
+       {\Box A_1, \dots, \Box A_n, \Gamma \seq \Delta, \Box A_0} \]
+    \[ (D) \quad \frac{A_1, \dots, A_n \seq}
+       {\Box A_1, \dots, \Box A_n, \Gamma \seq \Delta} \]
+    More specifically, the sequent calculus for $(4)$ is sound and complete
+    for the logic $K4$, and the sequent calculus containing both
+    $(K)$ and $(D)$
+    for the logic $KD$, and adding $(T)$ to $(4)$, we get completeness
+    for for $S4 = KT4$.
+
+    The neighbourhood logics of Section 5 are even closer to the calculus for
+    $E$, whose only modal rule is congruence. With the axioms 
+    \[ (M) \quad \frac{A \seq B}{\Gamma, \Box A \seq \Delta, \Box B} \]
+    \[ (C) \quad \frac{A_1, \dots, A_n \seq A_0 \quad A_0 \seq A_1
+    \quad \dots \quad A_0 \seq A_n}
+       {\Box A_1, \dots, \Box A_n \seq \Box A_0} \qquad (n \geq 1) \]
+    the same analysis applies. The sequent calculus with $(C)$ is
+    sound and complete for the modal
+    logic $EC$. Eliding premisses $A_0 \seq A_1, \dots, A_0 \seq
+    A_n$ to $(C)$ gives a calculus that is sound and complete for
+    the logic $ECM$, and relaxing the side condition to $n \geq 0$, we
+    get soundness and completeness for the logic given by 
+    $(C)$ and $(N)$.
+
+    The axioms $(B)$ and $(5)$ are of a different kind, as they compare two
+    successors of a world, and their rules have no such shape: for $K5$, $KD5$
+    and $\SFive$ no cut-free sequent calculus in this format exists, and
+    hypersequent or nested calculi are needed.
+  \end{remark}
+
+  \begin{thm}
+    Validity in the modal logic $K$ can be decided in polynomial space.
+  \end{thm}
+  \begin{proof}
+    We do backward proof search in the sequent calculus. This can be achieved
+    in APTIME = PSPACE.
+  \end{proof}
+
+  \begin{remark}
+    Similar constructions give PSPACE-decidability also for other logics, with
+    a little extra work. For $KT$ for example we need to make sure that $T$ is
+    only applied once between any two modal rules (and show that this
+    restriction doesn't destroy provability), as otherwise proof trees can
+    become infinite. A similar comment applies to $K4$.
+  \end{remark}
 
 \end{document}
