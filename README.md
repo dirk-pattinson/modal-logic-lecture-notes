@@ -8,3 +8,4 @@ understanding that you will let me know about any errors,
 improvements, extensions etc. via pull requests.
 
 Dirk Pattinson, The Australian National University.
+# intuitionistic-modal-logic
